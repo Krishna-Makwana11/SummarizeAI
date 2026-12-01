@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f6f5f4;
+  --foreground: #191918;
+  --card: #ffffff;
+  --card-foreground: #191918;
+  --popover: #ffffff;
+  --popover-foreground: #191918;
+  --primary: #0075de;
+  --primary-foreground: #ffffff;
+  --secondary: #efeeec;
+  --secondary-foreground: #191918;
+  --muted: #efeeec;
+  --muted-foreground: #666561;
+  --accent: #e8f2fc;
+  --accent-foreground: #0075de;
+  --destructive: #d93829;
+  --destructive-foreground: #ffffff;
+  --border: #e6e6e6;
+  --input: #dcdbd8;
+  --ring: #0075de;
+}
+
+.dark {
+  --background: #161616;
+  --foreground: #f2f2f0;
+  --card: #1f1f1f;
+  --card-foreground: #f2f2f0;
+  --popover: #1f1f1f;
+  --popover-foreground: #f2f2f0;
+  --primary: #0075de;
+  --primary-foreground: #ffffff;
+  --secondary: #262626;
+  --secondary-foreground: #f2f2f0;
+  --muted: #262626;
+  --muted-foreground: #a3a39e;
+  --accent: #182b3f;
+  --accent-foreground: #62aef0;
+  --destructive: #e04f44;
+  --destructive-foreground: #ffffff;
+  --border: #2e2e2e;
+  --input: #363636;
+  --ring: #0075de;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  background-color: transparent;
+  color: var(--foreground);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    sans-serif;
+  overflow-x: hidden;
+  transition: color 220ms ease;
+}
+
+.paper-card {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 24px -12px rgba(0, 0, 0, 0.05);
+}
+
+.dark .paper-card {
+  background-color: rgba(31, 31, 31, 0.86);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 10px 28px -14px rgba(0, 0, 0, 0.45);
+}
+
+.bg-workspace-grid {
+  background-image: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--border) 60%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--border) 60%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+}
+
+.bg-editorial-dots {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--muted-foreground) 22%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}

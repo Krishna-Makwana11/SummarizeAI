@@ -1,0 +1,3 @@
+Method,ROUGE-1,ROUGE-2,ROUGE-L
+Traditional (TF-IDF),35.8,14.6,22.4
+Transformer (from scratch),19.0,2.6,13.3
